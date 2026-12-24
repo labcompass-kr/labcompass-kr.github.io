@@ -3,7 +3,7 @@
 cd "$(dirname "$0")" && python3 - <<'PY'
 import hashlib,re
 s=open('index.html').read()
-for f in ('supabase-config.js','lcmcp.js','reader.js'):
+for f in ('supabase-config.js','log.js','lcmcp.js','reader.js'):
     h=hashlib.sha256(open(f,'rb').read()).hexdigest()[:10]
     s=re.sub(r'src="'+re.escape(f)+r'(\?v=[0-9a-f]+)?"', f'src="{f}?v={h}"', s)
 open('index.html','w').write(s)
